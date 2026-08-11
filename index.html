@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TrustedAgent benchmark dimensions and their correspondence with laws, policies, standards, and reference sources." />
+  <meta name="theme-color" content="#0b1f3a" />
+  <title>TrustedAgent | 维度与法规</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#dimension-regulation" data-i18n="skipMapping">跳到维度与法规对应</a>
+
+  <svg id="connectorOverlay" class="connector-overlay" aria-hidden="true">
+    <defs>
+      <filter id="lineGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.1" result="blur" />
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <path id="connectorPath" d="" />
+    <circle id="connectorStart" r="3.7" />
+    <circle id="connectorEnd" r="3.7" />
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="TrustedAgent">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3 34 9v10c0 8.5-5.2 14.8-14 18-8.8-3.2-14-9.5-14-18V9L20 3Z"/><path d="m13 20 4.2 4.2L27.8 13.6"/></svg>
+        </span>
+        <span><strong>TrustedAgent</strong><small data-i18n="brandSubtitle">可信智能体评测基准</small></span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#overview" data-i18n="navOverview">概览</a>
+          <a href="#dimension-regulation" data-i18n="navMapping">维度与法规</a>
+          <a href="#regulation-sources" data-i18n="navSources">参考来源</a>
+        </nav>
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.1 2.4 3.2 5.4 3.2 9S14.1 18.6 12 21M12 3C9.9 5.4 8.8 8.4 8.8 12S9.9 18.6 12 21"/></svg>
+          <span id="languageToggleLabel">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span></span> TrustedAgent Benchmark</div>
+          <h1 id="heroTitle">八大评测维度与<br><em>法规对应</em></h1>
+          <p id="heroDescription">展示 TrustedAgent 的维度体系，以及各细粒度能力与法规、政策、标准和专业参考之间的对应关系。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#dimension-regulation" data-i18n="heroExplore">查看维度与法规对应</a>
+            <button class="button button-ghost-on-dark" id="paperButton" type="button" data-i18n="paperButton">查看论文</button>
+            <div class="download-wrap">
+              <button class="button button-ghost-on-dark download-button" id="downloadButton" type="button" aria-haspopup="true" aria-expanded="false">
+                <span data-i18n="downloadButton">下载维度与法规对应表</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+              </button>
+              <div class="download-menu" id="downloadMenu" hidden>
+                <a href="assets/dimension-regulation-mapping-zh.xlsx" download>
+                  <strong data-i18n="downloadZh">中文版</strong><span>.xlsx</span>
+                </a>
+                <a href="assets/dimension-regulation-mapping-en.xlsx" download>
+                  <strong data-i18n="downloadEn">英文版</strong><span>.xlsx</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="TrustedAgent dimensions">
+          <div class="overview-card">
+            <div class="overview-core"><strong>8</strong><span id="overviewCoreLabel">维度</span></div>
+            <div id="heroDimensionNodes"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip reveal" aria-label="Framework statistics">
+        <article><strong>8</strong><span data-i18n="statL1">一级维度</span></article>
+        <article><strong>31</strong><span data-i18n="statL2">二级维度</span></article>
+        <article><strong>111</strong><span data-i18n="statL3">三级维度</span></article>
+        <article><strong>20</strong><span data-i18n="statSources">法规与参考来源</span></article>
+      </div>
+    </section>
+
+    <section class="section-intro" aria-labelledby="mapping-title">
+      <div>
+        <h2 id="mapping-title" data-i18n="mappingTitle">维度与法规对应</h2>
+        <p data-i18n="mappingIntro">点击评测维度，查看相应的法规、政策、标准条款与参考依据。</p>
+      </div>
+    </section>
+
+    <section class="explorer" id="dimension-regulation">
+      <div class="explorer-toolbar">
+        <div class="toolbar-title">
+          <span class="live-indicator"></span>
+          <strong data-i18n="mappingToolbar">维度与法规对应</strong>
+        </div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="searchInput" type="search" data-i18n-placeholder="mappingSearch" placeholder="搜索维度、标签或法规内容…" autocomplete="off" />
+          <kbd>Ctrl K</kbd>
+        </label>
+      </div>
+
+      <div class="explorer-grid">
+        <aside class="taxonomy-pane" aria-label="Dimension selection">
+          <div class="pane-heading">
+            <div><span data-i18n="taxonomyEyebrow">DIMENSION TAXONOMY</span><h3 data-i18n="dimensionHeading">八大评测维度</h3></div>
+            <button class="text-button" id="resetFiltersBtn" type="button" data-i18n="resetAll">全部重置</button>
+          </div>
+          <div class="wheel-wrap">
+            <svg id="dimensionWheel" class="dimension-wheel" viewBox="0 0 360 360" role="img" aria-label="Interactive dimension taxonomy"></svg>
+          </div>
+          <div id="dimensionLegend" class="dimension-legend"></div>
+          <p class="taxonomy-note" data-i18n="clickHint">可点击维度卡片</p>
+        </aside>
+
+        <section class="mapping-pane" aria-label="Regulation mapping results">
+          <div class="mapping-header">
+            <div class="active-context" id="mappingSelectionAnchor">
+              <span id="activeColorDot"></span>
+              <div><small data-i18n="currentDimension">当前维度</small><strong id="activeDimensionLabel">全部维度</strong></div>
+            </div>
+            <div class="filter-row">
+              <div class="filter-control">
+                <span class="filter-label" data-i18n="subdimensionFilter">二级维度</span>
+                <div class="custom-select" id="level2Select">
+                  <button class="select-trigger" id="level2SelectButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span id="level2SelectLabel">全部二级维度</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+                  </button>
+                  <div class="select-menu" id="level2SelectMenu" role="listbox" hidden></div>
+                </div>
+              </div>
+              <label class="switch-label">
+                <input id="highlightToggle" type="checkbox" />
+                <span class="switch"></span>
+                <b data-i18n="highlightSources">突出法规名称</b>
+              </label>
+            </div>
+            <div class="result-summary">
+              <span><span data-i18n="resultPrefix">共</span> <strong id="resultCount">0</strong> <span data-i18n="resultSuffix">条对应</span></span>
+              <span id="filterHint">按一级维度分组</span>
+            </div>
+          </div>
+
+          <div class="mapping-scroll" id="mappingScroll" tabindex="0">
+            <div id="mappingContent"></div>
+            <div class="empty-state" id="emptyState" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8.5 11h5"/></svg>
+              <h3 data-i18n="emptyTitle">未找到符合条件的条目</h3>
+              <p data-i18n="emptyText">请调整搜索词或筛选条件。</p>
+              <button class="button button-ghost" id="emptyResetBtn" type="button" data-i18n="resetFilters">重置筛选</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="sources-section" id="regulation-sources" aria-labelledby="sources-title">
+      <div class="sources-heading">
+        <div>
+          <span data-i18n="sourcesEyebrow">REGULATION SOURCES</span>
+          <h2 id="sources-title" data-i18n="sourcesTitle">法规与参考来源</h2>
+          <p data-i18n="sourcesIntro">汇总维度对应关系中引用的法规、政策、标准与专业参考资料。</p>
+        </div>
+        <label class="source-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="sourceSearchInput" type="search" data-i18n-placeholder="sourceSearch" placeholder="搜索来源名称、类型或用途…" />
+        </label>
+      </div>
+      <div id="sourcesList" class="sources-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>TrustedAgent Benchmark</strong>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
