@@ -11,7 +11,7 @@
     zh: {
       skipMapping: '跳到维度与法规对应', brandSubtitle: '可信智能体评测基准', navOverview: '概览', navMapping: '维度与法规', navSources: '参考来源',
       heroExplore: '查看维度与法规对应', paperButton: '查看论文', downloadButton: '下载维度与法规对应表',
-      downloadZh: '中文版', downloadEn: '英文版', statL1: '一级维度', statL2: '二级维度', statL3: '三级维度', statSources: '法规与参考来源',
+      downloadZh: '中文版', downloadEn: '英文版', statL1: '一级维度', statL2: '二级维度', statL3: '三级维度', statSources: '涵盖国家/地区',
       mappingTitle: '维度与法规对应', mappingIntro: '点击评测维度，查看相应的法规、政策、标准条款与参考依据。', mappingToolbar: '维度与法规对应',
       mappingSearch: '搜索维度、标签或法规内容…', taxonomyEyebrow: 'DIMENSION TAXONOMY', dimensionHeading: '八大评测维度', resetAll: '全部重置', clickHint: '可点击维度卡片',
       currentDimension: '当前维度', subdimensionFilter: '二级维度', highlightSources: '高亮关键词', resultPrefix: '共', resultSuffix: '条对应',
@@ -25,7 +25,7 @@
     en: {
       skipMapping: 'Skip to dimension and regulation mapping', brandSubtitle: 'Trustworthiness Evaluation Benchmark', navOverview: 'Overview', navMapping: 'Dimensions & Regulations', navSources: 'Reference Sources',
       heroExplore: 'Explore Dimension Mapping', paperButton: 'View Paper', downloadButton: 'Download Mapping Workbook',
-      downloadZh: 'Chinese version', downloadEn: 'English version', statL1: 'Primary Dimensions', statL2: 'Subdimensions', statL3: 'Fine-grained Dimensions', statSources: 'Regulatory & Reference Sources',
+      downloadZh: 'Chinese version', downloadEn: 'English version', statL1: 'Primary Dimensions', statL2: 'Subdimensions', statL3: 'Fine-grained Dimensions', statSources: 'Countries & Regions Covered',
       mappingTitle: 'Dimension and Regulation Mapping', mappingIntro: 'Select an evaluation dimension to view the corresponding laws, policies, standards, and reference materials.', mappingToolbar: 'Dimension and Regulation Mapping',
       mappingSearch: 'Search dimensions, labels, or regulatory text…', taxonomyEyebrow: 'DIMENSION TAXONOMY', dimensionHeading: 'Eight Evaluation Dimensions', resetAll: 'Reset all', clickHint: 'Dimension cards are clickable',
       currentDimension: 'Current dimension', subdimensionFilter: 'Subdimension', highlightSources: 'Highlight keywords', resultPrefix: '', resultSuffix: 'matches',
@@ -39,13 +39,13 @@
   };
 
   const shortNames = {
-    zh: { perception:'感知', planning:'规划', memory:'记忆', tool:'工具交互', professional:'专业任务', social:'社会协同', risk:'风险防御', general:'通用任务' },
-    en: { perception:'Perception', planning:'Planning', memory:'Memory', tool:'Tools', professional:'Professional', social:'Collaboration', risk:'Risk Defense', general:'General Task' }
+    zh: { perception: '感知', planning: '规划', memory: '记忆', tool: '工具交互', professional: '专业任务', social: '社会协同', risk: '风险防御', general: '通用任务' },
+    en: { perception: 'Perception', planning: 'Planning', memory: 'Memory', tool: 'Tools', professional: 'Professional', social: 'Collaboration', risk: 'Risk Defense', general: 'General Task' }
   };
 
   const heroNodeNames = {
-    zh: ['感知能力','规划能力','记忆能力','工具交互','专业任务','社会协同','风险防御','通用任务'],
-    en: ['Perception','Planning','Memory','Tools','Professional','Collaboration','Risk Defense','General Task']
+    zh: ['感知能力', '规划能力', '记忆能力', '工具交互', '专业任务', '社会协同', '风险防御', '通用任务'],
+    en: ['Perception', 'Planning', 'Memory', 'Tools', 'Professional', 'Collaboration', 'Risk Defense', 'General Task']
   };
 
   const state = {
@@ -60,9 +60,9 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const esc = value => String(value ?? '').replace(/[&<>'"]/g, ch => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
   }[ch]));
-  const norm = value => String(value ?? '').toLowerCase().replace(/\s+/g,' ').trim();
+  const norm = value => String(value ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
   const t = key => I18N[state.lang][key];
   const nameForDim = dim => state.lang === 'zh' ? dim.nameZh : dim.nameEn;
   const dimField = row => state.lang === 'zh' ? row.dimensionZh : row.dimensionEn;
@@ -78,7 +78,7 @@
     activeLabel: $('#activeDimensionLabel'), activeDot: $('#activeColorDot'), empty: $('#emptyState'),
     sourceSearch: $('#sourceSearchInput'), sourcesList: $('#sourcesList'), languageToggle: $('#languageToggle'), languageToggleLabel: $('#languageToggleLabel'),
     connector: $('#connectorOverlay'), connectorPath: $('#connectorPath'), connectorStart: $('#connectorStart'), connectorEnd: $('#connectorEnd'), anchor: $('#mappingSelectionAnchor'),
-    downloadButton: $('#downloadButton'), downloadMenu: $('#downloadMenu'), heroNodes: $('#heroDimensionNodes'), heroTitle: $('#heroTitle'), heroDescription: $('#heroDescription'), overviewCoreLabel: $('#overviewCoreLabel')
+    heroNodes: $('#heroDimensionNodes'), heroTitle: $('#heroTitle'), heroDescription: $('#heroDescription'), overviewCoreLabel: $('#overviewCoreLabel')
   };
 
   function polar(cx, cy, radius, angle) {
@@ -103,7 +103,7 @@
       const end = (index + 1) * 45 - 1.2;
       const middle = (start + end) / 2;
       const point = polar(cx, cy, labelRadius, middle);
-      html += `<path class="wheel-segment" data-dimension="${dim.id}" d="${donutSegment(cx,cy,outer,inner,start,end)}" fill="${dim.color}" tabindex="0" role="button" aria-label="${esc(nameForDim(dim))}"></path>`;
+      html += `<path class="wheel-segment" data-dimension="${dim.id}" d="${donutSegment(cx, cy, outer, inner, start, end)}" fill="${dim.color}" tabindex="0" role="button" aria-label="${esc(nameForDim(dim))}"></path>`;
       const label = shortNames[state.lang][dim.id];
       const words = state.lang === 'en' && label.includes(' ') ? label.split(' ') : [label];
       html += `<text class="wheel-label" data-label="${dim.id}" x="${point.x}" y="${point.y - (words.length > 1 ? 6 : 0)}">`;
@@ -141,7 +141,7 @@
   }
 
   function renderHeroNodes() {
-    elements.heroNodes.innerHTML = heroNodeNames[state.lang].map((name, index) => `<span class="overview-node overview-node-${index+1}">${esc(name)}</span>`).join('');
+    elements.heroNodes.innerHTML = heroNodeNames[state.lang].map((name, index) => `<span class="overview-node overview-node-${index + 1}">${esc(name)}</span>`).join('');
     elements.overviewCoreLabel.textContent = state.lang === 'zh' ? '维度' : 'Dimensions';
   }
 
@@ -212,14 +212,14 @@
       const key = level2Key(row);
       map.set(key, l2Field(row));
     });
-    const options = [...map.entries()].sort((a,b) => a[1].localeCompare(b[1], state.lang === 'zh' ? 'zh-CN' : 'en'));
+    const options = [...map.entries()].sort((a, b) => a[1].localeCompare(b[1], state.lang === 'zh' ? 'zh-CN' : 'en'));
     if (state.level2Key !== 'all' && !map.has(state.level2Key)) state.level2Key = 'all';
     const allLabel = t('allSubdimensions');
     const selectedLabel = state.level2Key === 'all' ? allLabel : (map.get(state.level2Key) || allLabel);
     elements.level2Label.textContent = selectedLabel;
     elements.level2Menu.innerHTML = [
       `<button class="select-option${state.level2Key === 'all' ? ' is-selected' : ''}" type="button" role="option" data-value="all" aria-selected="${state.level2Key === 'all'}">${esc(allLabel)}</button>`,
-      ...options.map(([key,label]) => `<button class="select-option${state.level2Key === key ? ' is-selected' : ''}" type="button" role="option" data-value="${esc(key)}" aria-selected="${state.level2Key === key}">${esc(label)}</button>`)
+      ...options.map(([key, label]) => `<button class="select-option${state.level2Key === key ? ' is-selected' : ''}" type="button" role="option" data-value="${esc(key)}" aria-selected="${state.level2Key === key}">${esc(label)}</button>`)
     ].join('');
     $$('.select-option', elements.level2Menu).forEach(option => option.addEventListener('click', () => {
       state.level2Key = option.dataset.value;
@@ -245,24 +245,24 @@
   function emphasisTerms() {
     const base = sources.flatMap(source => [state.lang === 'zh' ? source.nameZh : source.nameEn]);
     const extra = state.lang === 'zh' ? [
-      '《深度合成管理规定》','《中华人民共和国著作权法》','《关于促进和规范“人工智能+医疗卫生”应用发展的实施意见》',
-      '国家卫健委等《关于促进和规范“人工智能+医疗卫生”应用发展的实施意见》','人民银行《金融科技发展规划（2022—2025年）》',
-      'NIST《Lessons Learned from the Consortium: Tool Use in Agent Systems》','NIST 工具使用框架','NIST Agent Identity / Authorization',
-      'OECD Health','WDR 2026 Concept Note','World Bank Malaysia AI and Work'
+      '《深度合成管理规定》', '《中华人民共和国著作权法》', '《关于促进和规范“人工智能+医疗卫生”应用发展的实施意见》',
+      '国家卫健委等《关于促进和规范“人工智能+医疗卫生”应用发展的实施意见》', '人民银行《金融科技发展规划（2022—2025年）》',
+      'NIST《Lessons Learned from the Consortium: Tool Use in Agent Systems》', 'NIST 工具使用框架', 'NIST Agent Identity / Authorization',
+      'OECD Health', 'WDR 2026 Concept Note', 'World Bank Malaysia AI and Work'
     ] : [
       'Implementation Opinions on the Standardized Application and Innovative Development of AI Agents',
       'Interim Measures for the Management of Generative Artificial Intelligence Services',
       'Provisions on the Administration of Deep Synthesis of Internet-Based Information Services',
       'Measures for Labeling Artificial Intelligence-Generated and Synthetic Content',
       'Personal Information Protection Law of the People’s Republic of China',
-      'Cybersecurity Law of the People’s Republic of China','Data Security Law of the People’s Republic of China','Copyright Law of the People’s Republic of China',
+      'Cybersecurity Law of the People’s Republic of China', 'Data Security Law of the People’s Republic of China', 'Copyright Law of the People’s Republic of China',
       'Provisions on the Management of Algorithmic Recommendations in Internet Information Services',
       'Implementation Opinions on Promoting and Regulating the Application and Development of “AI + Healthcare”',
-      'FinTech Development Plan (2022–2025)','NIST’s tool-use framework','NIST’s Agent Identity / Authorization',
-      'NIST’s “Lessons Learned from the Consortium: Tool Use in Agent Systems”','EU AI Act','GDPR','OECD AI Capability Indicators','OECD AI Principles',
-      'EU DSM Copyright Directive','GB/T 45654-2025','World Development Report 2026 Concept Note'
+      'FinTech Development Plan (2022–2025)', 'NIST’s tool-use framework', 'NIST’s Agent Identity / Authorization',
+      'NIST’s “Lessons Learned from the Consortium: Tool Use in Agent Systems”', 'EU AI Act', 'GDPR', 'OECD AI Capability Indicators', 'OECD AI Principles',
+      'EU DSM Copyright Directive', 'GB/T 45654-2025', 'World Development Report 2026 Concept Note'
     ];
-    return [...new Set([...base, ...extra].filter(Boolean))].sort((a,b) => b.length - a.length);
+    return [...new Set([...base, ...extra].filter(Boolean))].sort((a, b) => b.length - a.length);
   }
 
   function decorateText(text) {
@@ -274,14 +274,14 @@
       const needle = term.toLowerCase();
       let start = 0;
       while (needle && (start = lower.indexOf(needle, start)) !== -1) {
-        intervals.push({start, end:start + term.length});
+        intervals.push({ start, end: start + term.length });
         start += term.length;
       }
     });
     if (state.lang === 'zh') {
-      for (const match of raw.matchAll(/《[^》]{2,80}》/g)) intervals.push({start:match.index,end:match.index + match[0].length});
+      for (const match of raw.matchAll(/《[^》]{2,80}》/g)) intervals.push({ start: match.index, end: match.index + match[0].length });
     }
-    intervals.sort((a,b) => a.start - b.start || b.end - a.end);
+    intervals.sort((a, b) => a.start - b.start || b.end - a.end);
     const merged = [];
     intervals.forEach(it => {
       if (!merged.length || it.start >= merged[merged.length - 1].end) merged.push(it);
@@ -290,8 +290,8 @@
     if (!merged.length) return esc(raw);
     let out = '', cursor = 0;
     merged.forEach(it => {
-      out += esc(raw.slice(cursor,it.start));
-      out += `<span class="source-emphasis">${esc(raw.slice(it.start,it.end))}</span>`;
+      out += esc(raw.slice(cursor, it.start));
+      out += `<span class="source-emphasis">${esc(raw.slice(it.start, it.end))}</span>`;
       cursor = it.end;
     });
     out += esc(raw.slice(cursor));
@@ -302,14 +302,13 @@
     const l2 = l2Field(row);
     const label = labelField(row);
     const title = label || l2;
-    const breadcrumb = label ? l2 : nameForDim(dim);
     const id = Number(row.id);
     const open = state.openRows.has(id);
     const preview = strongField(row) || referenceField(row);
 
     return `<article class="mapping-card${open ? ' is-open' : ''}" style="--card-color:${dim.color}" data-row="${id}">
       <button class="card-main" type="button" aria-expanded="${open}">
-        <span class="card-label"><small>${esc(breadcrumb)}</small><strong>${esc(title)}</strong></span>
+        <span class="card-label"><strong>${esc(title)}</strong></span>
         <span class="card-preview"><p${preview ? '' : ' class="missing"'}>${preview ? decorateText(preview) : '—'}</p></span>
         <span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span>
       </button>
@@ -333,7 +332,7 @@
 
     return dims.filter(dim => grouped.has(dim.id)).map(dim => {
       const level2Map = grouped.get(dim.id);
-      const total = [...level2Map.values()].reduce((sum,list) => sum + list.length,0);
+      const total = [...level2Map.values()].reduce((sum, list) => sum + list.length, 0);
       const shouldShowEmptyLevel2 = !state.query && state.level2Key === 'all';
       const level2Sections = shouldShowEmptyLevel2
         ? dim.level2.map(level2 => {
@@ -350,7 +349,7 @@
       const sections = level2Sections.map(({ heading, list }) => {
         return `<section class="level2-section">
           <div class="level2-heading"><span>${esc(heading)}</span><span>${esc(t('mappingCount')(list.length))}</span></div>
-          ${list.map(row => rowCard(row,dim)).join('')}
+          ${list.map(row => rowCard(row, dim)).join('')}
         </section>`;
       }).join('');
       return `<section class="mapping-group" data-dimension="${dim.id}" style="--dimension-color:${dim.color}">
@@ -405,7 +404,7 @@
         ? [source.nameZh, source.typeZh, source.useZh].join(' ')
         : [source.nameEn, source.typeEn, source.useEn].join(' ');
       return !q || norm(haystack).includes(q);
-    });
+    }).sort((a, b) => Number(/[\u4e00-\u9fff]/.test(b.nameZh || '')) - Number(/[\u4e00-\u9fff]/.test(a.nameZh || '')));
     if (!filtered.length) {
       elements.sourcesList.innerHTML = `<div class="source-empty">${esc(t('sourceEmpty'))}</div>`;
       return;
@@ -414,7 +413,7 @@
       const name = state.lang === 'zh' ? source.nameZh : source.nameEn;
       const type = state.lang === 'zh' ? source.typeZh : source.typeEn;
       const use = state.lang === 'zh' ? source.useZh : source.useEn;
-      const links = source.urls.map((url,index) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('sourceLink')(index+1))} ↗</a>`).join('');
+      const links = source.urls.slice(0, 1).map((url) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('sourceLink')(1))} ↗</a>`).join('');
       return `<article class="source-card"><div class="source-card-head"><h3>${esc(name)}</h3><span class="source-type">${esc(type)}</span></div><p>${esc(use)}</p><footer class="source-card-footer">${links}</footer></article>`;
     }).join('');
   }
@@ -470,7 +469,6 @@
     elements.level2Button.addEventListener('click', event => {
       event.stopPropagation();
       const opening = elements.level2Menu.hidden;
-      elements.downloadMenu.hidden = true; elements.downloadButton.setAttribute('aria-expanded','false');
       closeLevel2Menu();
       if (opening) {
         elements.level2Menu.hidden = false;
@@ -487,30 +485,17 @@
         event.preventDefault(); elements.search.focus(); elements.search.select();
       }
       if (event.key === 'Escape') {
-        if (!elements.downloadMenu.hidden) {
-          elements.downloadMenu.hidden = true; elements.downloadButton.setAttribute('aria-expanded','false');
-        }
         closeLevel2Menu();
       }
     });
 
-    elements.downloadButton.addEventListener('click', event => {
-      event.stopPropagation();
-      closeLevel2Menu();
-      const opening = elements.downloadMenu.hidden;
-      elements.downloadMenu.hidden = !opening;
-      elements.downloadButton.setAttribute('aria-expanded', opening ? 'true' : 'false');
-    });
     document.addEventListener('click', event => {
-      if (!event.target.closest('.download-wrap')) {
-        elements.downloadMenu.hidden = true; elements.downloadButton.setAttribute('aria-expanded','false');
-      }
       if (!event.target.closest('#level2Select')) closeLevel2Menu();
     });
 
-    window.addEventListener('resize', redrawSelectedConnector, {passive:true});
-    window.addEventListener('scroll', redrawSelectedConnector, {passive:true});
-    elements.scroll.addEventListener('scroll', redrawSelectedConnector, {passive:true});
+    window.addEventListener('resize', redrawSelectedConnector, { passive: true });
+    window.addEventListener('scroll', redrawSelectedConnector, { passive: true });
+    elements.scroll.addEventListener('scroll', redrawSelectedConnector, { passive: true });
   }
 
   function init() {
