@@ -2,6 +2,9 @@
 
 Front-end project for presenting the TrustedAgent dimension taxonomy, dimension-to-regulation mapping, and reference sources.
 
+## Access
+Directly access the website from [TrustedAgent Website](https://tailab-w.github.io/TrustedAgent_Regulation_Site/)! 
+
 ## Open locally
 
 Double-click `index.html` in a modern browser, or run a local static server from this folder:
